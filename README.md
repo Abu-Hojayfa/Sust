@@ -8,14 +8,16 @@ Built for the **bKash presents SUST CSE Carnival 2026 · Codex Community Hackath
 
 ## 🌐 Live Endpoint
 
-```
-Base URL: https://your-vercel-url.vercel.app
+No public deployment URL is recorded for this project. The API exposes:
 
+```
 GET  /health
 POST /analyze-ticket
 ```
 
-> Replace `your-vercel-url` with your actual Vercel deployment URL after deploying.
+Run it locally (see **Setup & Local Run**) to use these endpoints at
+`http://localhost:3000`, or deploy to Vercel (see **Deploy to Vercel**) and
+use your own deployment URL as the base URL.
 
 ---
 
@@ -324,11 +326,15 @@ If neither key is set, the service uses the local rules engine and still returns
 
 ### 4 — Verify
 
+No public deployment URL is recorded, so verify against a local run
+(start it with `npm run dev` first). If you have deployed to Vercel, replace
+`http://localhost:3000` with your deployment URL.
+
 ```bash
-curl https://your-vercel-url.vercel.app/health
+curl http://localhost:3000/health
 # Expected: {"status":"ok"}
 
-curl -X POST https://your-vercel-url.vercel.app/analyze-ticket \
+curl -X POST http://localhost:3000/analyze-ticket \
   -H "Content-Type: application/json" \
   -d '{"ticket_id":"TKT-TEST","complaint":"I sent money to the wrong number."}'
 ```
@@ -346,7 +352,7 @@ curl -X POST https://your-vercel-url.vercel.app/analyze-ticket \
 | Run test suite | `node test-runner.js` |
 | Deploy | `vercel` |
 | Set env vars | Vercel Dashboard → Settings → Environment Variables |
-| Verify live | `curl https://your-vercel-url.vercel.app/health` |
+| Verify live | No public URL recorded — use `curl http://localhost:3000/health` on a local run |
 | View logs | Vercel Dashboard → Functions → Logs |
 
 ---
@@ -367,3 +373,4 @@ curl -X POST https://your-vercel-url.vercel.app/analyze-ticket \
 - The service is stateless — no session or memory between requests.
 - Actual financial actions (refunds, reversals, dispute resolutions) are always performed by human agents after reviewing the case, never by this API.
 - No database is used. No customer data is stored.
+
